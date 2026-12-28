@@ -386,8 +386,7 @@ describe('WebsocketCommon', () => {
             await Promise.resolve();
 
             expect(debugSpy).toHaveBeenCalledWith(
-                `Session re-logon on connection ${connection.id}`,
-                expect.objectContaining({ method: 'POST', params: { foo: 'bar' } })
+                `Session re-logon on connection ${connection.id}`
             );
 
             await Promise.resolve();
@@ -1599,6 +1598,11 @@ describe('WebsocketAPIBase', () => {
             const sentPayload = JSON.parse(sendSpy.mock.calls[0][0] as string);
             expect(sentPayload.params.timestamp).toBeDefined();
             expect(sentPayload.params.signature).toBe('mock-signature');
+            expect(mockLogger.debug).toHaveBeenCalledWith(
+                'Send message to Binance WebSocket API Server:',
+                { method }
+            );
+            expect(JSON.stringify(mockLogger.debug.mock.calls)).not.toContain('mock-signature');
 
             expect(sendSpy).toHaveBeenCalledWith(
                 expect.any(String),
