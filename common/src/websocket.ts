@@ -326,7 +326,8 @@ export class WebsocketCommon extends WebsocketEventEmitter {
                 req.options
             );
 
-            this.logger.debug(`Session re-logon on connection ${connection.id}`, data);
+            // Authentication payloads may contain API keys and request signatures.
+            this.logger.debug(`Session re-logon on connection ${connection.id}`);
 
             try {
                 await this.send(
@@ -839,7 +840,8 @@ export class WebsocketAPIBase extends WebsocketCommon {
             skipAuth
         );
 
-        this.logger.debug('Send message to Binance WebSocket API Server:', data);
+        // Do not log signed requests or their authentication parameters.
+        this.logger.debug('Send message to Binance WebSocket API Server:', { method });
 
         const responses = await Promise.all(
             connections.map(
